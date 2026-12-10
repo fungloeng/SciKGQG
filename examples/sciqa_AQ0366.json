@@ -1,0 +1,120 @@
+{
+  "provenance": {
+    "path": "experiments/science_ablation_strict_20261105/runs/seed42_full/adaptive.jsonl",
+    "line": 8724,
+    "source_line_sha256": "2e83ea1037cb0ac7f1ebbf5bbcb6eb2f1de256ae0d695093a092c4002f3d21b6"
+  },
+  "record": {
+    "id": "sciqa:AQ0366",
+    "dataset": "sciqa",
+    "split": "test",
+    "group": "7b15ab25bf85d3dbce231b7ef83c2a68b5834c9720c80b52a46d8661c74d7571",
+    "input": {
+      "answer_preview": "[[\"R129411\", \"SciBERT: A Pretrained Language Model for Scientific Text\"]]",
+      "options": [],
+      "qg_evidence": "",
+      "query": "SELECT DISTINCT ?paper ?paper_lbl\nWHERE {\n  ?dataset        a                orkgc:Dataset;\n                  rdfs:label       ?dataset_lbl.\n  FILTER (str(?dataset_lbl) = \"SciCite\")\n  ?benchmark      orkgp:HAS_DATASET       ?dataset.\n  ?cont          orkgp:HAS_BENCHMARK      ?benchmark.\n  ?paper         orkgp:P31                ?cont;\n                 rdfs:label               ?paper_lbl.\n}"
+    },
+    "answer_preview_is_not_necessarily_exhaustive": true
+  },
+  "expected_science_state": {
+    "parse_status": "parsed",
+    "query_type": "SelectQuery",
+    "target_variables": [
+      "?paper",
+      "?paper_lbl"
+    ],
+    "target_roles": {
+      "?paper": [
+        "subject"
+      ],
+      "?paper_lbl": [
+        "object"
+      ]
+    },
+    "operators": [
+      "BGP",
+      "Builtin_STR",
+      "Distinct",
+      "Filter",
+      "Project",
+      "RelationalExpression",
+      "SelectQuery"
+    ],
+    "features": {
+      "ask": false,
+      "count": false,
+      "ranking": false,
+      "optional": false,
+      "measurement": false,
+      "association": false,
+      "relation_target": false,
+      "ontology_only": false
+    },
+    "literals": [
+      "SciCite"
+    ],
+    "predicates": [
+      "<http://orkg.org/orkg/predicate/HAS_BENCHMARK>",
+      "<http://orkg.org/orkg/predicate/HAS_DATASET>",
+      "<http://orkg.org/orkg/predicate/P31>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<http://www.w3.org/2000/01/rdf-schema#label>"
+    ],
+    "obligations": [
+      {
+        "id": "target",
+        "kind": "target_role",
+        "source": "query",
+        "quote": "SELECT DISTINCT ?paper ?paper_lbl",
+        "values": [
+          "?paper",
+          "?paper_lbl"
+        ],
+        "roles": {
+          "?paper": [
+            "subject"
+          ],
+          "?paper_lbl": [
+            "object"
+          ]
+        }
+      },
+      {
+        "id": "constraint_4",
+        "kind": "scope",
+        "source": "query",
+        "quote": "FILTER (str(?dataset_lbl) = \"SciCite\")"
+      }
+    ],
+    "active_rules": [
+      "target_role",
+      "memory_is_not_evidence",
+      "scope",
+      "scientific_context"
+    ],
+    "signature": {
+      "domain": "sciqa",
+      "query_type": "SelectQuery",
+      "roles": [
+        "object",
+        "subject"
+      ],
+      "operators": [
+        "BGP",
+        "Builtin_STR",
+        "Distinct",
+        "Filter",
+        "Project",
+        "RelationalExpression",
+        "SelectQuery"
+      ]
+    },
+    "limits": [
+      "No KG execution proof is available.",
+      "Answer previews may be incomplete.",
+      "Original query/evidence outranks all retrieved examples."
+    ]
+  },
+  "archived_adaptive_question": "Give me a list of research papers along with their titles and IDs, that have performed benchmarks on the SciCite dataset?"
+}
